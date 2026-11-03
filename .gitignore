@@ -1,0 +1,29 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+
+# Local machine config (SDK paths) — never commit
+local.properties
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log
+
+# Signing material
+*.jks
+*.keystore
+
+# Device test output (screenshots, logs, reports)
+tools/devtest/out/
+
+# Release APKs (attach these to a GitHub release, not to the repository)
+release/

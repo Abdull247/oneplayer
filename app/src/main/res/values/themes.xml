@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.Player1" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Transparent status & navigation bars for edge-to-edge; icon appearance is set at runtime in Player1Theme -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- System splash: the start background and no logo (the intro draws it in the theme colours); Theme.Player1 takes over after the first frame -->
+    <style name="Theme.Player1.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_empty</item>
+        <item name="postSplashScreenTheme">@style/Theme.Player1</item>
+    </style>
+</resources>

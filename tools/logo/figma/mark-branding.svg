@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="oneplayer logo">
+<rect width="500" height="500" rx="250" fill="#ECFFE8"/>
+<rect x="2.5" y="2.5" width="495" height="495" rx="247.5" stroke="#00630F" stroke-opacity="0.5" stroke-width="5"/>
+<foreignObject x="-62.5" y="-108.081" width="680.132" height="716.162"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(125px);clip-path:url(#bgblur_0_0_4_clip_path);height:100%;width:100%"></div></foreignObject><path id="Polygon 3" data-figma-bg-blur-radius="250" d="M363.796 243.169C368.91 246.287 368.91 253.713 363.796 256.831L199.665 356.899C194.333 360.149 187.5 356.312 187.5 350.068V149.932C187.5 143.688 194.333 139.851 199.664 143.101L363.796 243.169Z" fill="#00630F" fill-opacity="0.2"/>
+<path id="Polygon 3_2" d="M266.5 183.86L206.247 147.125C198.25 142.249 188 148.005 188 157.371V484" stroke-width="20" stroke-linecap="round" stroke="black"/>
+<path id="Polygon 3_3" d="M188 364.631L358.695 260.561C366.366 255.884 366.366 244.746 358.695 240.069L296.5 202.15" stroke-width="20" stroke-linecap="round" stroke="#00630F"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_4_clip_path" transform="translate(62.5 108.081)"><path d="M363.796 243.169C368.91 246.287 368.91 253.713 363.796 256.831L199.664 356.899C194.333 360.149 187.5 356.312 187.5 350.068V149.932C187.5 143.688 194.333 139.851 199.664 143.101L363.796 243.169Z"/>
+</clipPath></defs>
+</svg>

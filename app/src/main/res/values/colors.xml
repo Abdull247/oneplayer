@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#ECFFE8</color>
+    <!-- Start background (system splash): the light theme's background -->
+    <color name="splash_background">#FBFCFD</color>
+</resources>

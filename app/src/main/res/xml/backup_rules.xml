@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules for Android 11 and below. The vault and its PIN must never leave the device. -->
+<full-backup-content>
+    <!-- Hidden vault videos in filesDir/hidden_vault -->
+    <exclude domain="file" path="hidden_vault" />
+    <!-- Vault metadata, PIN hash, security answer hash and lockout state -->
+    <exclude domain="sharedpref" path="vault_prefs.xml" />
+</full-backup-content>
