@@ -41,6 +41,9 @@ class MainApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The debug crash screen runs in its own process and needs none of the wiring below.
+        if (isCrashReportProcess()) return
+        installCrashReporting()
         vaultStore = VaultStore(File(filesDir, "hidden_vault"), sharedVaultDir(), { sharedListingTrusted() }).also { it.loadAsync() }
         settingsRepository = SettingsRepository(this, vaultStore)
         playbackPositionStore = PlaybackPositionStore(settingsRepository)
@@ -68,3 +71,13 @@ private fun MainApplication.sharedListingTrusted(): Boolean {
 /** Hidden vault folder on the primary shared volume, used by the rename fast path (needs all-files access). */
 @Suppress("DEPRECATION")
 private fun sharedVaultDir(): File = File(android.os.Environment.getExternalStorageDirectory(), ".Player1Vault")
+
+/** True in the standalone process that hosts the debug crash screen (see the debug source set). */
+internal fun isCrashReportProcess(): Boolean {
+    val name = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+        android.app.Application.getProcessName()
+    } else {
+        runCatching { File("/proc/self/cmdline").readText().substringBefore('\u0000') }.getOrDefault("")
+    }
+    return name.endsWith(":crash")
+}

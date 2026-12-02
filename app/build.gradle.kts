@@ -5,6 +5,13 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// CI passes -PsplitAbi to get one debug APK per ABI (plus a universal one); locally debug stays one fat APK.
+val splitAbi = providers.gradleProperty("splitAbi").isPresent
+val releaseRequested = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+
+val RELEASE_ABIS = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val DEBUG_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+
 android {
     namespace = "com.player1.app"
     compileSdk = 36
@@ -24,8 +31,11 @@ android {
 
     buildTypes {
         debug {
-            // x86_64 only for the WSA test device; x86 is never shipped
-            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+            // Without -PsplitAbi the debug build stays one fat APK (splits and ndk.abiFilters cannot be combined)
+            if (!splitAbi) {
+                // x86_64 only for the WSA test device; x86 is never shipped
+                ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+            }
         }
         release {
             // ABIs come from the splits below (one APK per ABI plus a universal one)
@@ -38,13 +48,13 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-    // Release builds: app-arm64-v8a, app-armeabi-v7a, app-x86, app-x86_64 and app-universal APKs.
-    // Only for release tasks, because the debug build keeps its own ABI filter (which splits do not allow).
+    // One APK per ABI plus a universal one: always for release, and for debug when -PsplitAbi is set.
     splits {
         abi {
-            isEnable = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+            isEnable = splitAbi || releaseRequested
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            // Release ships every ABI; debug keeps the test-device set (x86 is never shipped).
+            include(*(if (releaseRequested) RELEASE_ABIS else DEBUG_ABIS).toTypedArray())
             isUniversalApk = true
         }
     }
